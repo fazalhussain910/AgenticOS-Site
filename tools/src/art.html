@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8">
+<!-- Source artwork. tools/render-assets.mjs photographs each [data-shot] into public/img -->
+<style>
+@font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{font-family:"Inter Tight";color:#fff;background:#000;-webkit-font-smoothing:antialiased}
+[data-shot]{position:relative;overflow:hidden}
+svg{display:block}.ln{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.desk{width:1600px;height:1000px;background:url(/tools/src/wallpaper.jpg) 80% 0/cover}
+.desk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07080d66,#07080d00 60%);z-index:0}
+.desk>*{z-index:1}
+.bar{position:absolute;inset:0 0 auto;height:40px;background:#07080da8;display:flex;align-items:center;gap:26px;padding:0 22px;font-size:19px;font-weight:500}
+.bar b{font-weight:700}.bar span:last-child{margin-left:auto}.bar svg{width:24px;height:21px}
+.dock{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:16px;padding:15px;border-radius:32px;background:#171c30d9;box-shadow:0 0 0 1.5px #ffffff38 inset,0 24px 60px #000a}
+.ic{width:80px;height:80px;border-radius:21px;display:grid;place-items:center}.ic svg{width:46px;height:46px}
+.a{background:linear-gradient(#222842,#0c0e18)}.b{background:linear-gradient(#fff,#d3dbee);color:#1c2136}.c{background:linear-gradient(#7f8cff,#4353d6)}.d{background:linear-gradient(#7ae6fb,#16a9cb);color:#07262e}
+.win{position:absolute;left:110px;top:150px;width:640px;border-radius:20px;background:#0c0e18ed;box-shadow:0 0 0 1.5px #ffffff2b inset,0 50px 110px #000b;padding:22px 28px 34px;font:500 23px/1.75 Consolas,monospace;color:#d9dded}
+.dots{display:flex;gap:10px;margin-bottom:20px;align-items:center}.dots i{width:15px;height:15px;border-radius:50%;background:#59607c}.dots i:first-child{background:#3dd6f5}.dots i:nth-child(2){background:#5c6cf0}
+.dots span{font:600 19px "Inter Tight";margin-left:10px;color:#a0a5b8}
+em{font-style:normal;color:#3dd6f5}
+.card{width:600px;height:800px;background:radial-gradient(90% 70% at 50% 0,#2b3382,#11142a 70%,#0c0e1a);padding:52px;display:flex;flex-direction:column;justify-content:space-between}
+.card h2{font-size:84px;line-height:.95;letter-spacing:-.045em;font-weight:700}
+.card .art{position:relative;height:400px;display:grid;place-items:center}
+.card.mac{background:radial-gradient(90% 70% at 50% 0,#0f7f98,#0b2633 65%,#0a1220)}
+.mini{width:100%;height:330px;border-radius:26px;background:url(/tools/src/wallpaper.jpg) 88% 0/cover;box-shadow:0 0 0 3px #ffffff40 inset,0 30px 60px #0008;position:relative;overflow:hidden}
+.mini .mb{height:30px;background:#07080db0}.mini .dk{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;padding:10px;border-radius:22px;background:#171c30e6;box-shadow:0 0 0 2px #ffffff38 inset}
+.mini .ic{width:58px;height:58px;border-radius:16px}.mini .ic svg{width:34px;height:34px}
+.k{display:inline-grid;place-items:center;height:132px;min-width:132px;padding:0 30px;border-radius:30px;background:linear-gradient(#fff,#e3e6f5);color:#14151c;font-weight:650;font-size:52px;box-shadow:0 18px 0 #9aa2cf,0 40px 50px #0007}
+.k.w{background:linear-gradient(#7482fa,#5060e2);color:#fff;box-shadow:0 18px 0 #2e3bab,0 40px 50px #0007}
+.keys{display:flex;gap:20px}
+.aos{align-items:center;justify-content:center;gap:56px;background:radial-gradient(80% 60% at 50% 38%,#3b49c9,#151a44 62%,#0b0e22);box-shadow:0 0 0 5px #3dd6f5 inset}
+.aos svg{width:370px;height:324px;filter:drop-shadow(0 20px 50px #3dd6f580)}.aos h2{font-size:96px}
+.back{align-items:center;justify-content:center;background:linear-gradient(150deg,#161a3a,#0b0d18)}.back svg{width:210px;height:184px;opacity:.9}
+.og{width:1200px;height:630px;background:#07080d;}
+.og img{position:absolute;right:-60px;top:-58px;width:750px;height:750px;-webkit-mask:radial-gradient(closest-side,#000 70%,#0000 98%)}
+.og h1{position:absolute;left:64px;bottom:60px;font-size:93px;line-height:.98;letter-spacing:-.045em;font-weight:700;text-shadow:0 2px 40px #07080d,0 0 12px #07080d88}
+.og div{position:absolute;left:64px;top:56px;display:flex;gap:16px;align-items:center;font-size:36px;font-weight:650;letter-spacing:-.02em}.og div svg{width:52px;height:46px}
+</style>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="logo" viewBox="30 70 710 620"><g fill="#5C6CF0"><path d="M108 675 326 298l44 75-175 302zM385 192l62-102 43 75-60 103zM505 555l70 120h88l42-75h-89l-31-52z"/></g><g fill="#3DD6F5"><path d="M42 565 320 88l213 370h-87L320 240 88 640zM490 165l235 400H286l44-78h260L452 243z"/></g></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="term" viewBox="0 0 24 24"><path d="m6 8 4 4-4 4M13 16h5"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.500"/><circle cx="9" cy="10" r="1.500"/><path d="m5 17 5-4 3 2.500 3-3 4 3.500"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><circle cx="7.500" cy="17" r="2.500"/><circle cx="16.500" cy="15" r="2.500"/><path d="M10 17V6.500L19 4.500V15"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 3.500v2.500M12 18v2.500M3.500 12H6M18 12h2.500M6 6l1.800 1.800M16.200 16.200 18 18M18 6l-1.800 1.800M7.800 16.200 6 18"/></symbol>
+<symbol id="pad" viewBox="0 0 24 24"><path d="M7.500 7h9a5 5 0 0 1 0 10c-1.600 0-2.200-1.500-3.200-1.500h-2.600C9.700 15.500 9.100 17 7.500 17a5 5 0 0 1 0-10zM8 10.500v3M6.500 12h3M15 11h.01M17 13h.01"/></symbol>
+</svg>
+<div class="desk" data-shot="desktop">
+  <div class="bar"><svg><use href="#logo"/></svg><b>Agentic</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span>14 Dec</span></div>
+  <div class="win"><div class="dots"><i></i><i></i><i></i><span>Terminal</span></div><em>$</em> aos help<br><em>aos — Agentic OS command v0.5</em><br>aos update &nbsp; &nbsp;Update the whole system<br>aos rollback &nbsp;Go back a version<br>aos game &nbsp; &nbsp; &nbsp;Performance mode + Steam<br><em>$</em> ▌</div>
+  <div class="dock"><div class="ic a"><svg><use href="#logo"/></svg></div><div class="ic b"><svg class="ln"><use href="#folder"/></svg></div><div class="ic c"><svg class="ln"><use href="#globe"/></svg></div><div class="ic a"><svg class="ln"><use href="#term"/></svg></div><div class="ic d"><svg class="ln"><use href="#image"/></svg></div><div class="ic c"><svg class="ln"><use href="#music"/></svg></div><div class="ic b"><svg class="ln"><use href="#gear"/></svg></div><div class="ic c"><svg class="ln"><use href="#pad"/></svg></div></div>
+</div>
+<div class="card mac" data-shot="card-mac"><div class="art"><div class="mini"><div class="mb"></div><div class="dk"><div class="ic a"><svg><use href="#logo"/></svg></div><div class="ic b"><svg class="ln"><use href="#folder"/></svg></div><div class="ic c"><svg class="ln"><use href="#globe"/></svg></div><div class="ic d"><svg class="ln"><use href="#image"/></svg></div></div></div></div><h2>Mac<br>look</h2></div>
+<div class="card" data-shot="card-win"><div class="art"><div class="keys"><span class="k w">Win</span><span class="k">E</span></div></div><h2>Windows<br>shortcuts</h2></div>
+<div class="card" data-shot="card-game" style="background:radial-gradient(90% 70% at 50% 0,#4a3fc4,#161338 68%,#0c0e1a)"><div class="art"><svg viewBox="20 30 390 220" width="480" style="filter:drop-shadow(0 30px 40px #0008)"><path fill="#eef0ff" d="M128 44h164c62 0 96 46 104 108 6 46-10 80-42 80-34 0-44-46-74-46H140c-30 0-40 46-74 46-32 0-48-34-42-80C32 90 66 44 128 44Z"/><path fill="#14151c" d="M112 90h20v20h20v20h-20v20h-20v-20H92v-20h20z"/><g fill="#5c6cf0"><circle cx="298" cy="92" r="12"/><circle cx="298" cy="148" r="12"/></g><g fill="#16a9cb"><circle cx="326" cy="120" r="12"/><circle cx="270" cy="120" r="12"/></g><circle cx="210" cy="100" r="13" fill="#5c6cf0"/></svg></div><h2>Console<br>gaming</h2></div>
+<div class="card aos" data-shot="card-aos"><svg><use href="#logo"/></svg><h2>Agentic OS</h2></div>
+<div class="card back" data-shot="card-back"><svg><use href="#logo"/></svg></div>
+<div class="og" data-shot="og"><img src="/img/crystal.webp"><div><svg><use href="#logo"/></svg>Agentic OS</div><h1>The best of every OS.<br>The problems of none.</h1></div>
