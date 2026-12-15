@@ -22,7 +22,7 @@ npm run preview   # http://localhost:5181, the built site
 
 ## Release a new ISO
 
-Everything is in `index.html`: search for `archive.org`, `iso-20261214`, `f6ec6a41` (SHA256), `v0.5`, `6.9` and `14`.
+Everything is in `index.html`: search for `archive.org`, `iso-20261215`, `hybra-os-live-amd64`, `e831e1a9` (SHA256), `v0.5`, `6.9`, `2026-12-15` and `15&nbsp;Dec`.
 The same facts are in the JSON-LD block at the top of that file.
 
 ## Where things are
