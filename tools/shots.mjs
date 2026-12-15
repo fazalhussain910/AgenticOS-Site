@@ -9,7 +9,8 @@ if (process.env.REDUCED) await p.emulateMediaFeatures([{ name: 'prefers-reduced-
 if (process.env.NOJS) await p.setJavaScriptEnabled(false)
 await p.setViewport({ width: +w, height: +h, deviceScaleFactor: +(process.env.DPR || 1), isMobile: +w < 800, hasTouch: +w < 800 })
 if (+w < 800) await p.setUserAgent('Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36')
-await p.goto(process.env.URL || 'http://localhost:5180', { waitUntil: 'load' })
+await p.goto((process.env.URL || 'http://localhost:5180') + (process.env.HELLO ? '' : '/#top'), // a # skips the greeting
+  { waitUntil: 'load' })
 await new Promise((r) => setTimeout(r, 3500))
 console.log('page height', await p.evaluate(() => document.documentElement.scrollHeight), 'overflow-x', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth))
 let i = 0

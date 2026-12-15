@@ -1,8 +1,8 @@
-// Makes every icon size from public/favicon.svg: node tools/render-icons.mjs
+// Makes every icon size from the files of tools/logo.mjs: node tools/render-icons.mjs
 import sharp from 'sharp'
 import fs from 'fs'
-const svg = fs.readFileSync('public/favicon.svg', 'utf8')
-const png = (n, s = svg) => sharp(Buffer.from(s), { density: 72 * Math.max(1, n / 48) }).resize(n, n).png({ compressionLevel: 9 }).toBuffer()
+const small = fs.readFileSync('public/favicon.svg', 'utf8'), svg = fs.readFileSync('tools/src/icon.svg', 'utf8')
+const png = (n, s = n > 48 ? svg : small) => sharp(Buffer.from(s), { density: 72 * Math.max(1, n / 48) }).resize(n, n).png({ compressionLevel: 9 }).toBuffer()
 for (const n of [48, 96, 192, 512]) fs.writeFileSync(`public/icon-${n}.png`, await png(n))
 fs.writeFileSync('public/apple-touch-icon.png', await png(180, svg.replace(' rx="20"', ''))) // Apple rounds the corners itself
 // favicon.ico holding 16, 32 and 48 px PNGs

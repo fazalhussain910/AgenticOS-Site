@@ -4,7 +4,7 @@ const [w = 1440, h = 900] = process.argv.slice(2).map(Number)
 const b = await puppeteer.launch({ executablePath: process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: [`--window-size=${w},${h + 90}`, '--window-position=0,0'], defaultViewport: { width: w, height: h, deviceScaleFactor: +(process.env.DPR || 1.5) } })
 const p = (await b.pages())[0]
 p.on('pageerror', (e) => console.log('PAGEERROR', e.message))
-await p.goto('http://localhost:5181', { waitUntil: 'load' })
+await p.goto('http://localhost:5181/#top', { waitUntil: 'load' })
 await new Promise((r) => setTimeout(r, 3500))
 await p.mouse.move(w / 2, h / 2)
 await p.evaluate(() => { window.F = []; document.hasFocus = () => true; let l = performance.now(); const f = (t) => { F.push([scrollY / innerHeight, t - l]); l = t; requestAnimationFrame(f) }; requestAnimationFrame(f) })

@@ -32,7 +32,7 @@ export function createCards(anisotropy, env) {
     return g
   }
   const three = [make('mac', '#3dd6f5'), make('win', '#7d8bff'), make('game', '#5c6cf0')]
-  const one = make('aos', '#3dd6f5')
+  const one = make('one', '#3dd6f5')
   const halos = [glow('#5c6cf0', 10), glow('#3dd6f5', 6.5)]
   halos.forEach((h, i) => {
     h.position.z = -1 - i * 0.2

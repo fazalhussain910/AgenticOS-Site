@@ -1,6 +1,6 @@
-# Agentic OS website
+# Hybra OS website
 
-The official website of [Agentic OS](https://github.com/fazalhussain910/AgenticOS), by Fazal Hussain.
+The official website of [Hybra OS](https://github.com/fazalhussain910/HybraOS), by Fazal Hussain.
 Built with Vite, Three.js, GSAP ScrollTrigger and Lenis.
 
 ## Run it
@@ -34,5 +34,6 @@ The same facts are in the JSON-LD block at the top of that file.
 | `src/motion.js` | Scroll story: night to day, marquee, reveals, magnetic buttons |
 | `src/stage/` | 3D: crystal, laptop, cards, bloom. Loaded after the page is ready. |
 | `tools/render-assets.mjs` | Remakes the images from `tools/src/art.html` and the live 3D (`npm run dev`, then `npm run assets`) |
-| `tools/render-icons.mjs` | Remakes all icon sizes from `public/favicon.svg` |
+| `tools/logo.mjs` | The master of the logo. Writes the SVGs and puts them into the pages. |
+| `tools/render-icons.mjs` | Remakes all icon sizes after `tools/logo.mjs` |
 | `tools/check.mjs`, `tools/lh.sh` | Behaviour checks and Lighthouse on the built site |

@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8">
+<!-- The desktop wallpaper, 3840 x 2160. `node tools/render-assets.mjs --wallpaper` saves it. -->
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:3840px;height:2160px;overflow:hidden;position:relative;background:#02040b}
+.glow{position:absolute;inset:0;background:
+  radial-gradient(1150px 900px at 2535px 1000px,#24509c 0,#173a78b8 30%,#0c1f4a70 58%,#02040b00 100%),
+  radial-gradient(2300px 1500px at 2450px 1000px,#0a1838 0,#060d22 45%,#02040b00 100%)}
+canvas{position:absolute;left:1785px;top:250px;width:1500px;height:1500px}
+#low{top:1418px;transform:scaleY(-1);opacity:.34;filter:blur(5px);-webkit-mask:linear-gradient(#0000 38%,#000 100%)}
+.grain{position:absolute;inset:0;background:url(/img/grain.png);opacity:.035;mix-blend-mode:overlay}
+</style>
+<div class="glow"></div><canvas id="low" width="1500" height="1500"></canvas><canvas id="top" width="1500" height="1500"></canvas><div class="grain"></div>
+<script type="module">
+import { AmbientLight, DirectionalLight, Group, Mesh, MeshPhongMaterial, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
+import { ribbon } from '/src/stage/ribbon.js'
+const canvas = document.querySelector('#top')
+const r = new WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true })
+r.setSize(1500, 1500, false)
+const scene = new Scene(), cam = new PerspectiveCamera(18, 1, 0.1, 50), g = new Group()
+cam.position.z = 4.9
+g.add(new Mesh(ribbon({ steps: 110, sides: 72, thick: 5.5 }), new MeshPhongMaterial({ vertexColors: true, specular: '#6a94cc', shininess: 46 })))
+g.rotation.set(0.05, -0.13, 0)
+scene.add(g, new AmbientLight('#b4ccff', 0.95))
+for (const [x, y, z, i, c] of [[-2.5, 4, 4, 1.6, '#ffffff'], [-6, 1, 1, 1.1, '#7fe6ff'], [5, -2, 2, 0.9, '#b48cff']]) {
+  const l = new DirectionalLight(c, i)
+  l.position.set(x, y, z)
+  scene.add(l)
+}
+r.render(scene, cam)
+document.querySelector('#low').getContext('2d').drawImage(canvas, 0, 0)
+document.title = 'ready'
+</script>

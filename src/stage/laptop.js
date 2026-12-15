@@ -1,5 +1,4 @@
-import { BoxGeometry, Color, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, ShapeGeometry } from 'three'
-import { CYAN, INDIGO, toShape } from './crystal.js'
+import { BoxGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry } from 'three'
 import { metal, screenLight } from './metal.js'
 import { glow, slab } from './util.js'
 
@@ -7,7 +6,7 @@ const W = 6.4, D = 4.25, T = 0.17, LID = 0.085
 
 export function createLaptop(screenTex, env) {
   const group = new Group()
-  const alu = metal(env, { color: '#3e4560', shine: 0.8, blur: 4.5 })
+  const alu = metal(env, { color: '#4a5166', shine: 0.9, blur: 3, brushed: [W, D, 0.28] })
   const dark = metal(env, { color: '#0c0e18', shine: 0.5, blur: 5 })
 
   const base = new Mesh(slab(W, D, T, 0.28, 0.03), alu)
@@ -61,13 +60,6 @@ export function createLaptop(screenTex, env) {
   const screen = new Mesh(new PlaneGeometry(sw, sh), screenMat)
   screen.position.set(0, D / 2 + 0.03, LID / 2 + 0.008)
   hinge.add(screen)
-
-  const mark = new Group()
-  for (const [polys, c] of [[INDIGO, '#5c6cf0'], [CYAN, '#3dd6f5']]) mark.add(new Mesh(new ShapeGeometry(polys.map(toShape)), new MeshBasicMaterial({ color: new Color(c) })))
-  mark.position.set(0, D / 2, -LID / 2 - 0.004)
-  mark.rotation.set(Math.PI, 0, 0)
-  mark.scale.setScalar(0.95)
-  hinge.add(mark)
 
   const halo = glow('#4c5cf0', 15)
   halo.position.set(0, 1.4, -4)

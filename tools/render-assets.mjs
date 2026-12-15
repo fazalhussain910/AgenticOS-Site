@@ -26,7 +26,7 @@ async function art() {
 // Photograph the WebGL canvas with the page content hidden
 async function still(name, width, height, scroll, clip, out) {
   await page.setViewport({ width, height, deviceScaleFactor: 1 })
-  await page.goto(URL, { waitUntil: 'load' })
+  await page.goto(URL + '/#top', { waitUntil: 'load' })
   await page.waitForFunction(() => window.__stage, { timeout: 60000 })
   await page.addStyleTag({ content: 'main,footer{visibility:hidden!important}header,.grain,.daylight{display:none!important}' })
   await page.evaluate((y) => scrollTo(0, innerHeight * y), scroll)
@@ -36,6 +36,14 @@ async function still(name, width, height, scroll, clip, out) {
   await sharp(await page.screenshot(box ? { type: 'png', clip: box } : { type: 'png' })).resize(out).webp({ quality: 84, effort: 6 }).toFile(`${OUT}${name}.webp`)
 }
 
+if (process.argv.includes('--wallpaper')) {
+  await page.setViewport({ width: 3840, height: 2160, deviceScaleFactor: 1 })
+  await page.goto(URL + '/tools/src/wallpaper.html', { waitUntil: 'load' })
+  await page.waitForFunction(() => document.title === 'ready')
+  const shot = await page.screenshot({ type: 'png' })
+  await sharp(shot).resize(1920).jpeg({ quality: 94 }).toFile('tools/src/wallpaper.jpg')
+  if (process.env.WALL4K) await sharp(shot).png().toFile(process.env.WALL4K) // the full 4K file for the OS
+}
 await sharp('tools/src/wallpaper.jpg').resize(1400).webp({ quality: 80, effort: 6 }).toFile(OUT + 'wall.webp')
 const n = 160, px = Buffer.alloc(n * n * 2)
 for (let i = 0; i < n * n; i++) px.set([Math.random() * 255, 255], i * 2)
