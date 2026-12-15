@@ -71,8 +71,8 @@
 (function (root) {
   if (!root.classList.contains('hello')) return
   var box = document.querySelector('.greet'), word = box.firstChild, small = box.children[1]
-  var words = ['Hello', 'سلام', 'नमस्ते', 'Hola', 'Bonjour', '你好', 'Welcome']
-  var lines = { 2: 'Polishing the glass…', 4: 'Dimming the lights…', 6: 'Make yourself at home.' }
+  var words = ['Hello', 'سلام', 'नमस्ते', 'সালাম', 'Hola', 'Bonjour', '你好', 'Welcome']
+  var lines = { 2: 'Polishing the glass…', 5: 'Dimming the lights…', 7: 'Make yourself at home.' }
   var i = 0, start = Date.now(), timer, skip = ['pointerdown', 'wheel', 'touchmove', 'keydown']
   function next() {
     if (++i < words.length) {
