@@ -22,8 +22,15 @@ npm run preview   # http://localhost:5181, the built site
 
 ## Release a new ISO
 
-Everything is in `index.html`: search for `archive.org`, `iso-20261215`, `hybra-os-live-amd64`, `e831e1a9` (SHA256), `v0.5`, `6.9`, `2026-12-15` and `15&nbsp;Dec`.
-The same facts are in the JSON-LD block at the top of that file.
+Nothing to do. The ISO link is permanent (`https://archive.org/download/hybra-os/hybra-os-live-amd64.iso`), and
+`api/release.js` finds the GitHub release whose parts have exactly the size of the ISO behind it. The page then shows
+that release's SHA256, version, size, date and mirror link, about five minutes after archive.org has the new ISO.
+
+It needs, in the HybraOS repository: releases tagged `iso-YYYYMMDD-HHMM` with the `.partNN` and `.sha256` files,
+and `VERSION="x.y"` in `files/system/usr/bin/hybra`.
+
+`index.html` holds the same facts for visitors without JavaScript and for when a check fails, and in the JSON-LD block.
+Refresh those now and then (search for `data-fact`, `id="sha"`, `id="mirror"`, `softwareVersion`).
 
 ## Where things are
 

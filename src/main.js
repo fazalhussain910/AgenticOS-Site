@@ -1,3 +1,4 @@
+import { initRelease } from './release.js'
 import { initUI } from './ui.js'
 import { breathe } from './yield.js'
 
@@ -17,6 +18,7 @@ async function boot() {
   root.classList.remove('boot')
   clearTimeout(window.bootTimer)
   initUI({ reduced: reduced.matches })
+  initRelease()
   await breathe()
   restorePlace()
   // Without motion the page keeps its static layout: plain backgrounds and images, no 3D.

@@ -47,5 +47,21 @@ const y = await p.evaluate(() => scrollY); await p.reload({ waitUntil: 'load' })
 ok('reload keeps your place', Math.abs((await p.evaluate(() => scrollY)) - y) < 60)
 ok('never says The Agentic State', !(await p.content()).includes('Agentic State'))
 for (const w of [360, 768, 1024, 1920, 3840]) { await p.setViewport({ width: w, height: 900 }); await wait(500); ok('no sideways scroll at ' + w, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)) }
+// The download facts follow /api/release (faked here)
+await p.setViewport({ width: 1440, height: 900 })
+await p.setRequestInterception(true)
+let answer
+p.on('request', (r) => (r.url().endsWith('/api/release') ? r.respond({ contentType: 'application/json', body: JSON.stringify(answer) }) : r.continue()))
+const facts = async (a) => {
+  answer = a
+  await p.goto('http://localhost:5181/?' + Math.random() + '#download', { waitUntil: 'networkidle2' }); await wait(1200)
+  return p.evaluate(() => ({ text: document.body.textContent.replaceAll('\u00a0', ' '), sha: document.querySelector('#sha').textContent, mirror: document.querySelector('#mirror').href, copy: document.querySelector('[data-copy=sha]').offsetWidth > 0 }))
+}
+const built = await facts(null)
+ok('no answer keeps the built-in facts', /^[0-9a-f]{64}$/.test(built.sha) && built.mirror.includes('/iso-2026') && built.copy)
+const next = await facts({ tag: 'iso-20270102-0304', version: '9.9', sha: 'ab'.repeat(32), size: 7.5 * 2 ** 30, date: '2027-01-02' })
+ok('a new release updates every fact', next.sha === 'ab'.repeat(32) && next.mirror.endsWith('/tag/iso-20270102-0304') && next.text.includes('Hybra OS v9.9') && next.text.includes('Why 7.5 GB?') && next.text.includes('Released 2 Jan 2027'))
+const odd = await facts({ tag: null, size: 1 })
+ok('an unknown ISO shows no wrong hash', odd.sha.startsWith('Being updated') && !odd.copy)
 console.log('errors:', errors.length ? errors : 'none')
 await b.close()

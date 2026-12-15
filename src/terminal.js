@@ -1,8 +1,8 @@
-// Output lines follow the OS's own command script (v0.5). Nothing here is a measured number.
+// Output lines follow the OS's own command script. Nothing here is a measured number.
 const SCRIPT = {
-  help: ['hybra help', [['hi', 'hybra — Hybra OS command v0.5'], ['', 'hybra update           Update the whole system'], ['', 'hybra rollback         Go back to the previous version'], ['', 'hybra ram              Show which apps use the most RAM'], ['', 'hybra game             Performance mode, then Steam'], ['', 'hybra run <file.exe>   Run a Windows program']]],
-  mode: ['hybra mode performance', [['hi', 'Mode set to: performance']]],
-  game: ['hybra game', [['hi', 'Mode set to: performance'], ['hi', 'Opening Steam…'], ['lo', 'Back to normal later with: hybra mode balanced']]],
+  help: ['hybra help', [['hi', 'hybra — Hybra OS command'], ['', 'hybra update           Update the whole system'], ['', 'hybra rollback         Go back to the previous version'], ['', 'hybra ram              Show which apps use the most RAM'], ['', 'hybra game             Performance mode, then Steam'], ['', 'hybra run <file.exe>   Run a Windows program']]],
+  mode: ['hybra mode performance', [['hi', 'Mode set to: performance (back to automatic: hybra mode auto)']]],
+  game: ['hybra game', [['hi', 'Mode set to: performance'], ['hi', 'Opening Steam…'], ['lo', 'Back to normal later with: hybra mode auto']]],
   run: ['hybra run setup.exe', [['lo', '(setup.exe opens in Bottles)']]],
   dev: ['hybra dev setup', [['', 'Installing Claude Code (official installer, into your home folder)…'], ['', '✓ git   ✓ gh   ✓ node   ✓ code   ✓ claude'], ['hi', 'Ready. Open a project folder in the terminal and type: claude']]],
   ram: ['hybra ram', [['', 'Top 10 apps by RAM'], ['lo', '(your own apps, the biggest first)']]],

@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { GET } from './api/release.js'
 
 // Absolute URLs are needed for Open Graph. On Vercel this is filled in automatically;
 // set SITE_URL in the project settings to override it (for example a custom domain).
@@ -25,8 +26,17 @@ const seo = () => ({
   },
 })
 
+// Vercel runs api/release.js by itself; this does the same for `npm run dev` and `npm run preview`
+const serve = ({ middlewares }) => {
+  middlewares.use('/api/release', async (_, res) => {
+    res.setHeader('Content-Type', 'application/json')
+    res.end(await (await GET()).text())
+  })
+}
+const api = () => ({ name: 'release-api', configureServer: serve, configurePreviewServer: serve })
+
 export default defineConfig({
-  plugins: [seo()],
+  plugins: [seo(), api()],
   build: { target: 'es2022', chunkSizeWarningLimit: 700 },
   server: { port: 5180, strictPort: true },
   preview: { port: 5181, strictPort: true },
