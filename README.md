@@ -30,7 +30,7 @@ It needs, in the HybraOS repository: releases tagged `iso-YYYYMMDD-HHMM` with th
 and `VERSION="x.y"` in `files/system/usr/bin/hybra`.
 
 `index.html` holds the same facts for visitors without JavaScript and for when a check fails, and in the JSON-LD block.
-Refresh those now and then (search for `data-fact`, `id="sha"`, `id="mirror"`, `softwareVersion`).
+Refresh those now and then (search for `data-fact`, `id="sha"`, `id="mirror"`, `id="torrent"`, `softwareVersion`).
 
 ## Where things are
 

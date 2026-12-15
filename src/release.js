@@ -15,5 +15,9 @@ export async function initRelease() {
   const facts = { version: 'v' + r.version, size: (r.size / 2 ** 30).toFixed(1) + NBSP + 'GB', date: date.replaceAll(' ', NBSP) }
   for (const el of document.querySelectorAll('[data-fact]')) el.textContent = facts[el.dataset.fact]
   sha.textContent = r.sha
-  document.getElementById('mirror').href = `https://github.com/fazalhussain910/HybraOS/releases/tag/${r.tag}`
+  const mirror = document.getElementById('mirror')
+  if (mirror.href.endsWith(r.tag)) return
+  mirror.href = `https://github.com/fazalhussain910/HybraOS/releases/tag/${r.tag}`
+  // The built-in torrent belongs to the built-in release; newer ones use the permanent page's torrent
+  document.getElementById('torrent').href = 'https://archive.org/download/hybra-os/hybra-os_archive.torrent'
 }
